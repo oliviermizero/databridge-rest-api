@@ -1,0 +1,224 @@
+### ==========================================
+### DataBridge REST API - Test Collection
+### ==========================================
+
+### Variables
+@baseUrl = http://localhost:8080
+
+### ==========================================
+### CLIENT ENDPOINTS
+### ==========================================
+
+### 1. GET All Clients
+GET {{baseUrl}}/api/clients
+Content-Type: application/json
+
+###
+
+### 2. GET Client by ID
+GET {{baseUrl}}/api/clients/1
+Content-Type: application/json
+
+###
+
+### 3. POST Create Client
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "John Smith",
+  "email": "john.smith@techcorp.com",
+  "companyName": "TechCorp Solutions Inc.",
+  "phone": "+1-555-0123"
+}
+
+###
+
+### 4. POST Create Another Client (for testing)
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "Sarah Johnson",
+  "email": "sarah.j@innovatech.com",
+  "companyName": "InnovaTech Systems",
+  "phone": "+1-555-0456"
+}
+
+###
+
+### 5. PUT Update Client
+PUT {{baseUrl}}/api/clients/1
+Content-Type: application/json
+
+{
+  "name": "John Smith",
+  "email": "john.smith@techcorp.com",
+  "companyName": "TechCorp Solutions Inc.",
+  "phone": "+1-555-9999"
+}
+
+###
+
+### 6. DELETE Client
+DELETE {{baseUrl}}/api/clients/2
+Content-Type: application/json
+
+###
+
+### ==========================================
+### INTEGRATION ENDPOINTS
+### ==========================================
+
+### 7. GET All Integrations
+GET {{baseUrl}}/api/integrations
+Content-Type: application/json
+
+###
+
+### 8. GET Integration by ID
+GET {{baseUrl}}/api/integrations/1
+Content-Type: application/json
+
+###
+
+### 9. GET Integrations by Client ID
+GET {{baseUrl}}/api/clients/1/integrations
+Content-Type: application/json
+
+###
+
+### 10. POST Create Integration for Client
+POST {{baseUrl}}/api/clients/1/integrations
+Content-Type: application/json
+
+{
+  "type": "EDI",
+  "status": "ACTIVE"
+}
+
+###
+
+### 11. POST Create Another Integration
+POST {{baseUrl}}/api/clients/1/integrations
+Content-Type: application/json
+
+{
+  "type": "API",
+  "status": "PENDING"
+}
+
+###
+
+### 12. PUT Update Integration
+PUT {{baseUrl}}/api/integrations/1
+Content-Type: application/json
+
+{
+  "type": "EDI",
+  "status": "FAILED"
+}
+
+###
+
+### 13. GET Integration with Support Tickets
+GET {{baseUrl}}/api/integrations/1/tickets
+Content-Type: application/json
+
+###
+
+### 14. DELETE Integration
+DELETE {{baseUrl}}/api/integrations/2
+Content-Type: application/json
+
+###
+
+### ==========================================
+### SUPPORT TICKET ENDPOINTS
+### ==========================================
+
+### 15. GET All Support Tickets
+GET {{baseUrl}}/api/tickets
+Content-Type: application/json
+
+###
+
+### 16. GET Support Ticket by ID
+GET {{baseUrl}}/api/tickets/1
+Content-Type: application/json
+
+###
+
+### 17. POST Create Support Ticket
+POST {{baseUrl}}/api/tickets?integrationId=1
+Content-Type: application/json
+
+{
+  "title": "EDI Connection Timeout Issue",
+  "description": "We are experiencing intermittent timeout issues with our EDI integration. The connection drops frequently during peak hours.",
+  "priority": "HIGH"
+}
+
+###
+
+### 18. POST Create Another Support Ticket
+POST {{baseUrl}}/api/tickets?integrationId=1
+Content-Type: application/json
+
+{
+  "title": "API Rate Limit Exceeded",
+  "description": "Getting 429 errors when making more than 100 requests per minute.",
+  "priority": "MEDIUM"
+}
+
+###
+
+### 19. PUT Update Support Ticket
+PUT {{baseUrl}}/api/tickets/1
+Content-Type: application/json
+
+{
+  "title": "EDI Connection Timeout Issue - RESOLVED",
+  "description": "Issue resolved by increasing connection pool size from 10 to 50.",
+  "priority": "LOW"
+}
+
+###
+
+### 20. DELETE Support Ticket
+DELETE {{baseUrl}}/api/tickets/2
+Content-Type: application/json
+
+###
+
+### ==========================================
+### RELATIONSHIP ENDPOINTS
+### ==========================================
+
+### 21. POST Add Support Ticket to Integration
+POST {{baseUrl}}/api/integrations/1/tickets/1
+Content-Type: application/json
+
+###
+
+### ==========================================
+### ERROR TESTING
+### ==========================================
+
+### 22. GET Non-existent Client (should return 404)
+GET {{baseUrl}}/api/clients/999
+Content-Type: application/json
+
+###
+
+### 23. POST Invalid Client Data (should return 400)
+POST {{baseUrl}}/api/clients
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "invalid-email"
+}
+
+###
+

@@ -1,0 +1,6 @@
+{
+  "title": "EDI Connection Timeout Issue",
+  "description": "We are experiencing intermittent timeout issues with our EDI integration. The connection drops frequently during peak hours.",
+  "priority": "HIGH"
+}
+
