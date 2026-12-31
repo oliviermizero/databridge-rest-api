@@ -238,7 +238,7 @@ The application uses SLF4J with Logback for logging. Log levels are configured i
 
 **Olivier Niyonshuti Mizero**
 
-Built as a Spring Boot Final Project for demonstrating RESTful API development with JPA and PostgreSQL.
+Built as a Spring Boot Final Project for demonstrating RESTful API development with JPA and MySQL.
 
 ## License
 
